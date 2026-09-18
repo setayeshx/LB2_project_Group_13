@@ -101,7 +101,7 @@ The final output files remain:
 - `negative-no-SP.tsv`
 - `negative-no-SP.fasta`
 
-### Notes / next steps
+### Notes / next steps 
 
 - The resulting sets are strongly imbalanced (2,956 positives vs. 16,330 negatives), which downstream modeling steps will need to account for (e.g. via subsampling or class weighting).
 - The negative set intentionally still contains proteins with N-terminal transmembrane helices, since these are the main source of false positives for signal peptide predictors and are flagged for evaluation in a later step rather than removed here.
