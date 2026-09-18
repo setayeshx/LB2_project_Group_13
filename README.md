@@ -1,10 +1,5 @@
 # LB2_project_Group_13
-
-[svg](https://github.com/setayeshx/LB2_project_Group_13#lb2_project_group_13)
-
 ## Project Purpose
-
-[svg](https://github.com/setayeshx/LB2_project_Group_13#project-purpose)
 
 Accurate identification of N-terminal signal peptides (SPs) is a crucial subproblem of subcellular localization and protein function prediction, as SPs target nascent proteins to the ER-Golgi secretory pathway or extracellular space. Since experimental localization techniques are labor-intensive, fast and reproducible *in-silico* predictors are required for large-scale genome annotation and biomedical applications.
 
@@ -16,19 +11,13 @@ This repository provides an end-to-end machine learning framework designed to:
 
 ## 01. Data Collection
 
-[svg](https://github.com/setayeshx/LB2_project_Group_13#01-data-collection)
-
 **Notebook:** [`01_data_collection/Data_collection.ipynb`](https://github.com/setayeshx/LB2_project_Group_13/blob/main/01_data_collection/Data_collection.ipynb)
 
 ### Overview
 
-[svg](https://github.com/setayeshx/LB2_project_Group_13#overview)
-
 This step builds the two labeled datasets the whole project depends on: a **positive set** of eukaryotic proteins with experimentally confirmed N-terminal signal peptides (SPs), and a **negative set** of eukaryotic proteins that are reliably localized elsewhere and carry no signal peptide. Both are pulled directly from UniProtKB/Swiss-Prot via the REST API, so the datasets can be regenerated from scratch at any time.
 
 ### Data source and retrieval
-
-[svg](https://github.com/setayeshx/LB2_project_Group_13#data-source-and-retrieval)
 
 - Queried `https://rest.uniprot.org/uniprotkb/search` for reviewed (Swiss-Prot), non-fragment eukaryotic entries (`taxonomy_id:2759`) with protein existence evidence at the protein level (`existence:1`) and length ≥ 40 residues.
 - Used a `requests.Session` with automatic retries (`urllib3.Retry`, backoff on `500/502/503/504`) to make the download robust to transient API errors.
@@ -36,8 +25,6 @@ This step builds the two labeled datasets the whole project depends on: a **posi
 - Wrote a recursive `has_experimental_evidence()` helper that walks a feature or annotation's nested JSON structure looking for evidence code `ECO:0000269` (experimental evidence), used to enforce experimental — not just predicted — evidence throughout.
 
 ### Positive dataset (signal peptide present)
-
-[svg](https://github.com/setayeshx/LB2_project_Group_13#positive-dataset-signal-peptide-present)
 
 Query filters: `taxonomy_id:2759 AND reviewed:true AND fragment:false AND existence:1 AND length:[40 TO *] AND ft_signal_exp:*`
 
@@ -55,8 +42,6 @@ For each retained entry, accession, sequence length, and SP start/end positions 
 - **Output:** `positive-SP.tsv`, `positive-SP.fasta`
 
 ### Negative dataset (no signal peptide, known localization)
-
-[svg](https://github.com/setayeshx/LB2_project_Group_13#negative-dataset-no-signal-peptide-known-localization)
 
 Query filters: `taxonomy_id:2759 AND reviewed:true AND fragment:false AND existence:1 AND length:[40 TO *] AND NOT ft_signal:*`
 
@@ -117,8 +102,6 @@ The final output files remain:
 - `negative-no-SP.fasta`
 
 ### Notes / next steps
-
-[svg](https://github.com/setayeshx/LB2_project_Group_13#notes--next-steps)
 
 - The resulting sets are strongly imbalanced (2,956 positives vs. 16,330 negatives), which downstream modeling steps will need to account for (e.g. via subsampling or class weighting).
 - The negative set intentionally still contains proteins with N-terminal transmembrane helices, since these are the main source of false positives for signal peptide predictors and are flagged for evaluation in a later step rather than removed here.
