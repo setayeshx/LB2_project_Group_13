@@ -105,3 +105,47 @@ The final output files remain:
 
 - The resulting sets are strongly imbalanced (2,956 positives vs. 16,330 negatives), which downstream modeling steps will need to account for (e.g. via subsampling or class weighting).
 - The negative set intentionally still contains proteins with N-terminal transmembrane helices, since these are the main source of false positives for signal peptide predictors and are flagged for evaluation in a later step rather than removed here.
+
+## 02. Data Preparation
+
+**Notebook:** [`02_data_preparation/Data_preparation.ipynb`](https://github.com/setayeshx/LB2_project_Group_13/blob/main/02_data_preparation/Data_preparation.ipynb)
+
+### Overview
+
+This step processes the preliminary positive and negative datasets collected in Step 1 to eliminate sequence redundancy and construct robust, non-leakage training and benchmarking splits. High sequence similarity between training and evaluation sets leads to data leakage, producing over-optimistic performance estimates. By performing sequence clustering prior to partitioning and assigning cross-validation folds, we ensure strict biological independence across all dataset splits.
+
+### Sequence clustering & redundancy reduction
+
+Sequence redundancy was removed using **MMseqs2** (Connected Components clustering mode) independently for both the positive ($SP^+$) and negative ($SP^-$) datasets to prevent memorization of homologous proteins:
+
+- **Command parameters:**
+  - Sequence identity: `--min-seq-id 0.3` ($\ge 30\%$) to prevent overlap within the evolutionary "twilight zone".
+  - Alignment coverage: `-c 0.4` ($\ge 40\%$) to ensure alignments span a significant portion of the sequence rather than brief local motifs.
+  - Coverage mode: `--cov-mode 0` (requires coverage on both query and target sequences).
+  - Cluster mode: `--cluster-mode 1` (Connected Components clustering) to enforce transitive cluster boundaries, merging all sequences connected by pairwise matches meeting the similarity thresholds into single clusters.
+- **Representative selection:**
+  - MMseqs2 automatically selected one representative sequence per cluster (`*_rep_seq.fasta`).
+  - Downstream dataset files were filtered using `Biopython` and `pandas` to retain only these non-redundant representative accessions.
+
+### Dataset partitioning (Train / Benchmarking split)
+
+The final non-redundant dataset (10,198 entries) was split into two primary subsets using stratified sampling:
+
+- **Training set (80% — 8,158 entries):** Reserved for model training, feature extraction, and hyperparameter optimization.
+- **Benchmarking / Holdout set (20% — 2,040 entries):** A strictly held-out "never-seen-before" evaluation set reserved solely to assess real-world generalization performance.
+- **Stratification:** Maintained identical positive-to-negative class proportions across both training and benchmarking sets (`stratify=label`, `random_state=42`).
+
+### Stratified 5-fold cross-validation setup
+
+To optimize models and validate performance without touching the holdout benchmarking set, the 80% training set was partitioned into 5 balanced folds:
+
+- **Algorithm:** `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` via `scikit-learn`.
+- **Fold recording:** Each training entry was assigned an explicit fold index recorded in a new `cv_fold` column with values `1` through `5` (`cv_fold = -1` for holdout benchmarking entries).
+- **Class balance:** Class proportions ($SP^+$ vs. $SP^-$) are strictly preserved across each cross-validation fold.
+
+### Final summary & output artifacts
+
+- **Total non-redundant entries:** 10,198
+- **Training set entries (80%):** 8,158
+- **Benchmarking set entries (20%):** 2,040
+- **Output:** `master_dataset.tsv`
