@@ -108,7 +108,7 @@ The final output files remain:
 
 ## 02. Data Preparation
 
-**Notebook:** [`02_data_preparation/Data_preparation.ipynb`](https://github.com/setayeshx/LB2_project_Group_13/blob/main/02_data_preparation/Data_preparation.ipynb)
+**Notebook:** [`02_data_preparation/Data_preparation.ipynb`](https://github.com/setayeshx/LB2_project_Group_13/blob/main/02_data_preprocessing/Data_preparation.ipynb)
 
 ### Overview
 
