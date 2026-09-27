@@ -1,22 +1,72 @@
-**Notebook:** [`01_data_collection/Data_collection.ipynb`](01_data_collection/Data_collection.ipynb)
+# 01 — Data collection
 
 ## Overview
 
-This step builds the two labeled datasets the whole project depends on: a **positive set** of eukaryotic proteins with experimentally confirmed N-terminal signal peptides (SPs), and a **negative set** of eukaryotic proteins that are reliably localized elsewhere and carry no signal peptide. Both are pulled directly from UniProtKB/Swiss-Prot via the REST API, so the datasets can be regenerated from scratch at any time.
+In this stage, we collected the protein sequences and annotations needed for our signal-peptide (SP) detection project. We built a positive dataset of eukaryotic proteins with experimentally supported signal peptides and a negative dataset of proteins with no annotated signal peptide and an experimentally supported subcellular location selected for this project.
 
-## Data source and retrieval
+We retrieved the data from reviewed UniProtKB (Swiss-Prot) entries using the UniProt REST API. The corrected version of this stage also saves species, broad taxonomic group, and other metadata that we need in data preparation and analysis.
 
-* Queried `https://rest.uniprot.org/uniprotkb/search` for reviewed (Swiss-Prot), non-fragment eukaryotic entries (`taxonomy_id:2759`) with protein existence evidence at the protein level (`existence:1`) and length $\ge$ 40 residues.
-* Used a `requests.Session` with automatic retries (`urllib3.Retry`, backoff on `500/502/503/504`) to make the download robust to transient API errors.
-* Implemented cursor-based pagination by following the `Link: rel="next"` header returned by UniProt on each response, in batches of 500 entries, until the full result set was retrieved.
-* Wrote a recursive `has_experimental_evidence()` helper that walks a feature or annotation's nested JSON structure looking for evidence code `ECO:0000269` (experimental evidence), used to enforce experimental — not just predicted — evidence throughout.
+## Code and data source
 
-## Positive dataset (signal peptide present)
+- **Current notebook:** [`Data_collection_UPDATED.ipynb`](Data_collection_UPDATED.ipynb)
+- **Python export:** [`data_collection.py`](data_collection.py)
+- **API:** `https://rest.uniprot.org/uniprotkb/search`
 
-Query filters: `taxonomy_id:2759 AND reviewed:true AND fragment:false AND existence:1 AND length:[40 TO *] AND ft_signal_exp:*`
+Both retrieval queries are restricted to eukaryotic (`taxonomy_id:2759`), reviewed (`reviewed:true`), non-fragment (`fragment:false`) proteins with evidence at protein level (`existence:1`) and at least 40 residues. The script uses a `requests.Session` with retries for transient server errors and follows UniProt's next-page links to retrieve results in batches of 500.
 
-Each candidate entry was then filtered in Python to keep only signal peptides that are:
+## Positive dataset — SP present
 
-* Annotated as feature type `Signal`, with experimental evidence (`ECO:0000269`) on the feature itself.
-* Bounded by **exact** start/end positions (uncertain/fuzzy boundaries rejected).
-* At least 14 residues long (`end - start + 1 >= 14`).
+The positive query requires an experimentally supported signal-peptide feature (`ft_signal_exp:*`). We then inspect each candidate's `Signal` feature in Python and keep it only when:
+
+- the feature includes evidence code `ECO:0000269`;
+- the start and end positions are known and exact;
+- the annotated signal peptide is at least 14 residues long (`end - start + 1 >= 14`);
+- the description does not indicate `not cleaved` or `unknown`.
+
+The positive TSV stores the accession, scientific organism name, broad taxonomic group, protein length, and annotated signal-peptide end position (used as the cleavage position). The full protein sequence is saved separately in FASTA format.
+
+**Result:** 2,972 entries retrieved; **2,956** retained after the additional checks.
+
+## Negative dataset — SP absent
+
+The negative query excludes proteins with any annotated signal-peptide feature (`NOT ft_signal:*`). It also requires an experimentally supported UniProt subcellular-location term (`cc_scl_term_exp`) from the six categories specified for the project:
+
+| Location | UniProt term |
+| --- | --- |
+| Cytosol | `SL-0091` |
+| Nucleus | `SL-0191` |
+| Mitochondrion | `SL-0173` |
+| Plastid | `SL-0209` |
+| Peroxisome | `SL-0204` |
+| Cell membrane | `SL-0039` |
+
+The Python script also checks whether an annotated transmembrane segment starts within the first 90 residues. We keep these proteins in the negative dataset: they are relevant when we later examine false-positive SP predictions.
+
+The negative TSV stores the accession, scientific organism name, broad taxonomic group, protein length, and a `True`/`False` flag for an annotated N-terminal transmembrane segment.
+
+**Result:** 20,974 entries retrieved; **20,974** retained.
+
+## Output files
+
+The four files generated by the corrected collection run are in [`output/`](output/):
+
+| File | Entries | Contents |
+| --- | ---: | --- |
+| `positive-SP.tsv` | 2,956 | Accession, organism, kingdom group, protein length, SP end/cleavage position |
+| `positive-SP.fasta` | 2,956 | Full sequences for the positive entries |
+| `negative-no-SP.tsv` | 20,974 | Accession, organism, kingdom group, protein length, TM-in-first-90 flag |
+| `negative-no-SP.fasta` | 20,974 | Full sequences for the negative entries |
+
+**Important format note:** The TSV files are tab-separated **without a header row**. The five fields appear in exactly the order shown above. The `kingdom` field is our broad grouping of UniProt lineage into `Metazoa`, `Fungi`, `Plants` (Viridiplantae), and `Other`; it is not a complete formal taxonomic-rank assignment.
+
+## What changed in the corrected version?
+
+We updated data collection because the earlier TSV files did not provide the species and taxonomic-group information needed for the Stage 3 figures. The corrected outputs include those columns in both datasets and replace the negative dataset's free-text location field with the N-terminal transmembrane-helix flag. The positive TSV now stores the SP end position rather than separate start/end fields.
+
+The negative-set selection uses UniProt's experimental subcellular-location query terms directly. This avoids the overly restrictive earlier extra JSON-level location-evidence check. Stage 2 and Stage 3 need to read the corrected **five-column** files; the old TSV format should not be used with the updated pipeline.
+
+## Next step
+
+Stage 2 takes the positive and negative FASTA/TSV files, reduces sequence redundancy with MMseqs2, and builds the master training and benchmarking datasets. Stage 3 uses the resulting sequences and metadata for plots and sequence logos. The corrected Stage 2 run produced **10,185** non-redundant proteins (1,103 SP-positive and 9,082 SP-negative); these numbers describe the **post-clustering** data, not the raw collection totals above.
+
+*Counts are from the saved corrected collection and preparation runs; a future UniProt download may yield different totals as the database changes.*
