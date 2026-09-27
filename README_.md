@@ -28,4 +28,4 @@ We ran data analysis using the new master dataset and corrected protein metadata
 
 ## Before we finalize the project
 
-The previous repository used a 10,198-protein master dataset. Anyone working on von Heijne, SVM, or benchmarking should check whether their model outputs were generated from that earlier version. If they were, those stages need to be rerun or otherwise reconciled with the new splits before we use the results in the report. **This ZIP does not include retrained models or updated benchmarking results.**
+The previous repository used a 10,198-protein master dataset. Anyone working on von Heijne, SVM, or benchmarking should check whether their model outputs were generated from that earlier version. If they were, those stages need to be rerun or otherwise reconciled with the new splits before we use the results in the report. 
