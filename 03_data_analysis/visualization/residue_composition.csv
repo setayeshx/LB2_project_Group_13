@@ -1,0 +1,61 @@
+AA,frequency_pct,group
+A,14.401036475981662,training
+C,2.865258122383895,training
+D,0.882001195933825,training
+E,1.3254933227028105,training
+F,5.117600159457844,training
+G,6.11919473789117,training
+H,1.091289615307953,training
+I,4.544548534981065,training
+K,2.2423759218656567,training
+L,22.074945186366353,training
+M,6.31353398445286,training
+N,1.0215268088499103,training
+P,4.1359378114411,training
+Q,1.9483755232210485,training
+R,3.263902730715567,training
+S,7.429738887781543,training
+T,4.315327885190353,training
+V,8.217061989236596,training
+W,1.6743073549930236,training
+Y,1.0165437512457645,training
+A,14.054157131960336,benchmarking
+C,2.822273073989321,benchmarking
+D,0.8199847444698704,benchmarking
+E,1.3348588863463005,benchmarking
+F,4.7101449275362315,benchmarking
+G,5.663615560640732,benchmarking
+H,1.1823035850495804,benchmarking
+I,4.481311975591152,benchmarking
+K,2.1739130434782608,benchmarking
+L,21.414950419527077,benchmarking
+M,6.2356979405034325,benchmarking
+N,0.9344012204424104,benchmarking
+P,4.099923722349351,benchmarking
+Q,2.498093058733791,benchmarking
+R,3.2418001525553013,benchmarking
+S,7.780320366132723,benchmarking
+T,5.091533180778032,benchmarking
+V,8.333333333333334,benchmarking
+W,2.0785659801678107,benchmarking
+Y,1.0488176964149505,benchmarking
+A,8.25,SwissProt background
+Q,3.93,SwissProt background
+L,9.65,SwissProt background
+S,6.64,SwissProt background
+R,5.53,SwissProt background
+E,6.72,SwissProt background
+K,5.8,SwissProt background
+T,5.35,SwissProt background
+N,4.06,SwissProt background
+G,7.07,SwissProt background
+M,2.41,SwissProt background
+V,6.86,SwissProt background
+D,5.46,SwissProt background
+H,2.27,SwissProt background
+F,3.86,SwissProt background
+W,1.1,SwissProt background
+C,1.37,SwissProt background
+I,5.91,SwissProt background
+P,4.74,SwissProt background
+Y,2.92,SwissProt background
