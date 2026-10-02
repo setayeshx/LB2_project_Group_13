@@ -1,8 +1,14 @@
-# Stage 3 — Data analysis
+# Stage 3 — Data analysis & visualization
 
-We reran the data analysis after rebuilding the Stage 2 dataset. The corrected Stage 1 files now provide the species and kingdom fields needed for the taxonomic graphs, so these figures no longer depend on trying to recover that information from the old TSV layout.
+**Objective**
+understand the structure and characteristics of the dataset.
+
+The data visualization step provides insights into the characteristics of the positive and negative protein datasets used in this study. The plots were generated in Python using matplotlib and seaborn.
+
 
 The code is in `scripts/data_analysis_UPDATED.ipynb` and `scripts/stage3_updated.py`. It reads the new Stage 2 master dataset and the corrected Stage 1 sequences, and checks that the accessions, sequence lengths, and taxonomic fields line up.
+
+
 
 ## Dataset used
 
