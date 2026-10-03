@@ -1,0 +1,41 @@
+Amino acid,Frequency (%),Dataset
+G,6.11919473789117,Training signal peptides
+G,7.07,Swiss-Prot background
+A,14.401036475981662,Training signal peptides
+A,8.25,Swiss-Prot background
+V,8.217061989236596,Training signal peptides
+V,6.86,Swiss-Prot background
+P,4.1359378114411,Training signal peptides
+P,4.74,Swiss-Prot background
+L,22.074945186366353,Training signal peptides
+L,9.65,Swiss-Prot background
+I,4.544548534981065,Training signal peptides
+I,5.91,Swiss-Prot background
+M,6.31353398445286,Training signal peptides
+M,2.41,Swiss-Prot background
+F,5.117600159457844,Training signal peptides
+F,3.86,Swiss-Prot background
+W,1.6743073549930236,Training signal peptides
+W,1.1,Swiss-Prot background
+Y,1.0165437512457645,Training signal peptides
+Y,2.92,Swiss-Prot background
+S,7.429738887781543,Training signal peptides
+S,6.64,Swiss-Prot background
+T,4.315327885190353,Training signal peptides
+T,5.35,Swiss-Prot background
+C,2.865258122383895,Training signal peptides
+C,1.37,Swiss-Prot background
+N,1.0215268088499103,Training signal peptides
+N,4.06,Swiss-Prot background
+Q,1.9483755232210485,Training signal peptides
+Q,3.93,Swiss-Prot background
+H,1.091289615307953,Training signal peptides
+H,2.27,Swiss-Prot background
+D,0.882001195933825,Training signal peptides
+D,5.46,Swiss-Prot background
+E,1.3254933227028105,Training signal peptides
+E,6.72,Swiss-Prot background
+K,2.2423759218656567,Training signal peptides
+K,5.8,Swiss-Prot background
+R,3.263902730715567,Training signal peptides
+R,5.53,Swiss-Prot background
