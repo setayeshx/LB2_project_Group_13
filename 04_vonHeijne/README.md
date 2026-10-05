@@ -1,6 +1,7 @@
-# Motif-based signal peptide prediction (von Heijne, 1986)
+# Stage 4: Motif-based signal peptide prediction (von Heijne, 1986)
 
-This part of the project implements the classic statistical approach of von Heijne for predicting secretory signal peptides (SPs) from the N-terminus of a protein. It is the baseline against which the SVM and the ESM-2 + MLP models are compared.
+**Objective**
+This part of the project implements the classic statistical approach of von Heijne for predicting secretory signal peptides (SPs) from the N-terminus of a protein. It works as the baseline against which the SVM and the ESM-2 + MLP models are compared against.
 
 > von Heijne G. (1986). *A new method for predicting signal sequence cleavage sites.* Nucleic Acids Research 14(11):4683-4690.
 
@@ -103,7 +104,7 @@ Figures: PSWM heatmap (log2 odds, residues x positions), validation precision-re
 
 ## 8. Results
 
-*To be filled in after running the notebook.*
+
 
 | | Accuracy | Sensitivity | PPV | F1 | MCC |
 | 0.936|0.719|0.7|---|---|---|
