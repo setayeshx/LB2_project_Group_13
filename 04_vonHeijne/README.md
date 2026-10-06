@@ -104,16 +104,48 @@ Figures: PSWM heatmap (log2 odds, residues x positions), validation precision-re
 
 ## 8. Results
 
+| Evaluation | Accuracy | Sensitivity | PPV | F1 | MCC |
+|---|---|---|---|---|---|
+| **Cross-validation (mean ± SEM)** | 0.94 ± 0.00 | 0.71 ± 0.02 | 0.70 ± 0.02 | 0.70 ± 0.02 | 0.67 ± 0.02 |
+| **Blind benchmark** | 0.94 | 0.72 | 0.70 | 0.71 | 0.67 |
 
+- **Threshold (mean of five folds):** `9.295` (individual fold thresholds: 9.33, 9.16, 9.52, 9.05, 9.41)
+- **False-positive rate (negatives without N-terminal TM):** `2.77%` (45 false positives out of 1,622)
+- **False-positive rate (negatives with N-terminal TM):** `11.86%` (23 false positives out of 194)
 
-| | Accuracy | Sensitivity | PPV | F1 | MCC |
-| 0.936|0.719|0.7|---|---|---|
-| Cross-validation (mean ± SEM) | | | | | |
-| Blind benchmark | | | | | |
+---
 
-Threshold (mean of five folds): `...`
-False-positive rate, negatives without N-terminal TM: `...`; with N-terminal TM: `...`
+### Visualizations & Performance Breakdown
 
+#### Position-Specific Weight Matrix (PSWM)
+![PSWM Heatmap](pswm_heatmap.jpg)
+
+The log2 odds heatmap highlights the canonical signal sequence motifs:
+- **Hydrophobic core (-13 to -6):** Strong preference for hydrophobic amino acids, particularly **Leucine (L)**, **Alanine (A)**, **Phenylalanine (F)**, and **Cysteine (C)**. Charged residues (**D, E, K, R**) are heavily depleted in this region.
+- **The (-3, -1) Rule:** Clear enrichment of small, uncharged residues at position -3 (notably **Alanine**) and position -1 (**Alanine** and **Glycine**), matching the cleavage specificity of signal peptidase I.
+
+#### Cross-Validation & Benchmark Comparison
+![CV vs Blind Benchmark](cv_vs_benchmark.png)
+
+Performance between 5-fold cross-validation and the blind benchmark is extremely consistent across all metrics, confirming that the average threshold (`9.295`) generalizes well without overfitting to the training split.
+
+#### Validation & Benchmark Precision-Recall Curves
+| Validation PR Curves | Blind Benchmark PR Curve |
+|---|---|
+| ![Validation PR Curves](validation_pr_curves.png) | ![Blind Benchmark PR Curve](benchmark_pr_curve.png) |
+
+The PR curves demonstrate robust model calibration:
+- Validation thresholds across all 5 folds remained tightly bounded between `9.05` and `9.52`.
+- On the blind benchmark, the model achieves an **Average Precision (AP) of 0.77**, substantially outperforming a random baseline (`0.11`). At the optimal threshold (`9.295`), the model achieves **72% recall (Sensitivity)** at **70% precision (PPV)**.
+
+#### Confusion Matrix & Score Distributions
+| Benchmark Confusion Matrix | Score Distributions |
+|---|---|
+| ![Blind Benchmark Confusion Matrix](benchmark_confusion_matrix.png) | ![Score Distributions](benchmark_score_distribution.png) |
+
+Analyzing the maximum PSWM score distributions reveals key performance drivers:
+- **Signal Peptides vs. Standard Negatives:** Non-TM negative proteins (blue) score mostly below zero (median around `1.0`), separating well from True Signal Peptides (green, median around `11.5`).
+- **N-Terminal Transmembrane Helices as False Positive Drivers:** Transmembrane helices occurring within the first 90 residues (orange) exhibit a distribution shifted rightward toward higher positive scores (median around `6.0`). Because hydrophobic TM domains mimic the hydrophobic h-region of signal peptides, they account for **23 out of the 68 false positives** on the benchmark despite comprising a minority of negative samples (194/1816), raising the false-positive rate from **2.77%** to **11.86%**.
 ## 9. Limitations
 
 - A PSWM treats positions as independent, so it cannot model interactions between residues.
