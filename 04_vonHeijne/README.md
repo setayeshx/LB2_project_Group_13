@@ -118,7 +118,8 @@ Figures: PSWM heatmap (log2 odds, residues x positions), validation precision-re
 ### Visualizations & Performance Breakdown
 
 #### Position-Specific Weight Matrix (PSWM)
-![PSWM Heatmap](pswm_heatmap.jpg)
+<img width="694" height="714" alt="pswm_heatmap" src="https://github.com/user-attachments/assets/9da36cdf-d796-4709-a3ce-b9a9c8bfd69e" />
+
 
 The log2 odds heatmap highlights the canonical signal sequence motifs:
 - **Hydrophobic core (-13 to -6):** Strong preference for hydrophobic amino acids, particularly **Leucine (L)**, **Alanine (A)**, **Phenylalanine (F)**, and **Cysteine (C)**. Charged residues (**D, E, K, R**) are heavily depleted in this region.
@@ -133,7 +134,8 @@ Performance between 5-fold cross-validation and the blind benchmark is extremely
 #### Validation & Benchmark Precision-Recall Curves
 | Validation PR Curves | Blind Benchmark PR Curve |
 |---|---|
-| ![Validation PR Curves](validation_pr_curves.png) | ![Blind Benchmark PR Curve](benchmark_pr_curve.png) |
+| <img width="559" height="441" alt="validation_pr_curves" src="https://github.com/user-attachments/assets/0da18f9c-9a92-4d6d-9c36-de5d0d635316" />
+| 
 
 The PR curves demonstrate robust model calibration:
 - Validation thresholds across all 5 folds remained tightly bounded between `9.05` and `9.52`.
