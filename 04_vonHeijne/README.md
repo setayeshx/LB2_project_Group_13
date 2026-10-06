@@ -126,7 +126,7 @@ The log2 odds heatmap highlights the canonical signal sequence motifs:
 - **The (-3, -1) Rule:** Clear enrichment of small, uncharged residues at position -3 (notably **Alanine**) and position -1 (**Alanine** and **Glycine**), matching the cleavage specificity of signal peptidase I.
 
 #### Cross-Validation & Benchmark Comparison
-![CV vs Blind Benchmark]<img width="1500" height="880" alt="cv_vs_benchmark" src="https://github.com/user-attachments/assets/cdc7ea8a-63b1-42d8-84e4-e86ed6ba71d4" />
+| <img width="1500" height="880" alt="cv_vs_benchmark" src="https://github.com/user-attachments/assets/cdc7ea8a-63b1-42d8-84e4-e86ed6ba71d4" />
 
 
 Performance between 5-fold cross-validation and the blind benchmark is extremely consistent across all metrics, confirming that the average threshold (`9.295`) generalizes well without overfitting to the training split.
@@ -134,7 +134,9 @@ Performance between 5-fold cross-validation and the blind benchmark is extremely
 #### Validation & Benchmark Precision-Recall Curves
 | Validation PR Curves | Blind Benchmark PR Curve |
 |---|---|
-| <img width="559" height="441" alt="validation_pr_curves" src="https://github.com/user-attachments/assets/0da18f9c-9a92-4d6d-9c36-de5d0d635316" />
+| <img width="1120" height="1000" alt="benchmark_pr_curve" src="https://github.com/user-attachments/assets/a9b8967c-8ba6-4c03-8c58-b1abbcd59344" />
+<img width="559" height="441" alt="validation_pr_curves" src="https://github.com/user-attachments/assets/a2ed5454-1c2e-4d98-b4f4-ce4cd970c007" />
+
 | 
 
 The PR curves demonstrate robust model calibration:
@@ -144,7 +146,9 @@ The PR curves demonstrate robust model calibration:
 #### Confusion Matrix & Score Distributions
 | Benchmark Confusion Matrix | Score Distributions |
 |---|---|
-| ![Blind Benchmark Confusion Matrix](benchmark_confusion_matrix.png) | ![Score Distributions](benchmark_score_distribution.png) |
+| ![Blind Benchmark Confusion Matrix] <img width="960" height="840" alt="benchmark_confusion_matrix" src="https://github.com/user-attachments/assets/c516a40c-a721-45ef-9d77-2771d7dda39e" />
+| ![Score Distributions]<img width="1600" height="919" alt="benchmark_score_distribution" src="https://github.com/user-attachments/assets/d7a3683a-1fec-458d-b5ff-090dcc34aa47" />
+ |
 
 Analyzing the maximum PSWM score distributions reveals key performance drivers:
 - **Signal Peptides vs. Standard Negatives:** Non-TM negative proteins (blue) score mostly below zero (median around `1.0`), separating well from True Signal Peptides (green, median around `11.5`).
