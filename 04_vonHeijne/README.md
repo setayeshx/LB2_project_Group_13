@@ -125,7 +125,8 @@ The log2 odds heatmap highlights the canonical signal sequence motifs:
 - **The (-3, -1) Rule:** Clear enrichment of small, uncharged residues at position -3 (notably **Alanine**) and position -1 (**Alanine** and **Glycine**), matching the cleavage specificity of signal peptidase I.
 
 #### Cross-Validation & Benchmark Comparison
-![CV vs Blind Benchmark](cv_vs_benchmark.png)
+![CV vs Blind Benchmark]<img width="1500" height="880" alt="cv_vs_benchmark" src="https://github.com/user-attachments/assets/cdc7ea8a-63b1-42d8-84e4-e86ed6ba71d4" />
+
 
 Performance between 5-fold cross-validation and the blind benchmark is extremely consistent across all metrics, confirming that the average threshold (`9.295`) generalizes well without overfitting to the training split.
 
