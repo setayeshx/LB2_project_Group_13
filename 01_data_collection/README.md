@@ -174,7 +174,7 @@ The maximum annotated N-terminal TM start position among negative proteins flagg
 
 ## 6. Files and Reproducibility
 
-**Notebook:** `01_Data_collection_KM.ipynb`
+**Notebook:** `01_Data_collection.ipynb`
 
 **Python dependencies:**
 
