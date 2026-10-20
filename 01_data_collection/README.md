@@ -103,9 +103,9 @@ The final datasets were organized into pandas DataFrames and exported in TSV and
 
 ## 4. Generated Datasets
 
-<Positive protein count: 2,956>
+Positive protein count: 2,956
 
-<Negative 20,974>
+Negative 20,974
 
 ### 4.1 Required Output Files
 
