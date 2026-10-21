@@ -1,95 +1,403 @@
-# Stage 3 — Data analysis & visualization
+# KIANA_LAB — Stage 3: Dataset Quality Control and Biological Characterization
 
-## Objective
+**Group 13**
 
-The aim of Stage 3 is to understand the structure and characteristics of the final dataset before model development. The analysis compares the training and benchmarking splits, SP-positive and SP-negative proteins, taxonomic composition, signal-peptide properties, amino-acid composition, and cleavage-site conservation.
+## Overview
 
-The plots were generated in Python using `matplotlib`, `seaborn`, and `logomaker`.
+Stage 3 of the KIANA_LAB bioinformatics project focuses on quality control, statistical characterization, and visualization of protein datasets prepared for signal peptide prediction.
 
-The analysis code is in `scripts/data_analysis_UPDATED.ipynb` and `scripts/stage3_updated.py`. It reads the corrected Stage 2 master dataset together with the corrected Stage 1 FASTA files and verifies that accessions, sequence lengths, and taxonomic metadata are consistent.
+The datasets were generated during earlier project stages and contain signal-peptide-positive (SP-positive) and signal-peptide-negative (SP-negative) proteins.
 
-## Dataset used
+The main objectives of Stage 3 were to:
 
-| Set | SP-positive | SP-negative | Total |
-|---|---:|---:|---:|
-| Training | 882 | 7,266 | 8,148 |
-| Benchmarking | 221 | 1,816 | 2,037 |
-| **Total** | **1,103** | **9,082** | **10,185** |
+1. Evaluate sequence quality and identify ambiguous amino acid residues.
+2. Investigate potentially problematic sequences before downstream analysis.
+3. Generate quality-controlled datasets while preserving the original files.
+4. Validate the consistency of training and benchmarking datasets.
+5. Characterize protein lengths, signal peptide lengths, amino acid composition, and taxonomic representation.
+6. Investigate sequence conservation around signal peptide cleavage sites.
+7. Examine additional annotations relevant to subsequent machine-learning experiments.
 
-There are 446 distinct species labels across **all proteins**. *Homo sapiens* accounts for 2,725 proteins (26.8%). At kingdom level, the complete dataset contains 5,654 Metazoa, 2,609 Fungi, 1,705 Plants, and 217 proteins assigned to Other.
+All analyses were performed in Python using Google Colab.
 
-## Visual analysis
+## 1. Dataset Description
 
-### 1. Protein length distributions
+The project includes two independent data partitions:
 
-Training and benchmarking are shown separately. Within each split, SP-positive and SP-negative proteins are normalized within their own class so that the much larger negative class does not dominate the comparison.
+- **Training dataset:** Used for model development and cross-validation in Stage 4.
+- **Benchmarking dataset:** Reserved for independent model evaluation.
 
-The displayed range is limited to 0–2000 amino acids for readability; proteins longer than this remain in the dataset.
+Both partitions contain SP-positive and SP-negative protein sequences.
 
-![Protein length distributions](visualization/updated_protein_lengths.png)
+### Dataset Composition
 
-### 2. Signal peptide length distribution
+| Dataset | Original | After Quality Control |
+|---|---:|---:|
+| Positive training | 883 | 882 |
+| Negative training | 7,265 | 7,265 |
+| Positive benchmarking | 221 | 221 |
+| Negative benchmarking | 1,817 | 1,817 |
+| **Total** | **10,186** | **10,185** |
 
-Signal-peptide length is defined only for SP-positive proteins, so this figure compares the positive proteins from the training and benchmarking sets. The two distributions are broadly similar and are concentrated at relatively short signal-peptide lengths, with a right-skewed tail containing a small number of longer signal peptides.
+Only one positive training protein was excluded during Stage 3 quality control.
 
-![Signal peptide length](visualization/updated_SP_lengths.png)
+The final training dataset contains **8,147 proteins**, while the independent benchmarking dataset contains **2,038 proteins**.
 
-### 3. Amino-acid composition of signal peptides
+### Class Imbalance
 
-The amino-acid composition of the **training-set signal peptides** is compared with the Swiss-Prot background frequencies used by the analysis script. Amino acids are ordered into physicochemical groups to make compositional differences easier to interpret.
+The training dataset contains substantially more negative than positive proteins.
 
-The signal peptides show strong enrichment of hydrophobic/aliphatic residues, particularly leucine and alanine, while several charged residues occur less frequently than in the Swiss-Prot background. This pattern is consistent with the hydrophobic core expected in classical signal peptides.
+- Positive training proteins: approximately 10.8%
+- Negative training proteins: approximately 89.2%
 
-![Amino acid composition](visualization/lecture_AA_composition.png)
+This imbalance is important for subsequent machine-learning evaluation. Accuracy alone may be misleading, so Stage 4 should consider metrics such as precision, recall, balanced accuracy, and Matthews correlation coefficient (MCC).
 
-### 4. Kingdom composition
+## 2. Sequence Quality Control
 
-Kingdom composition is shown as a percentage within each dataset split. Training and benchmarking have very similar broad taxonomic composition, with Metazoa representing the largest group, followed by Fungi and Plants.
+### 2.1 Detection of Ambiguous Amino Acids
 
-![Kingdom composition](visualization/updated_kingdom_all.png)
+Signal peptide sequences were inspected for residues outside the 20 standard amino acids:
 
-### 5. Species composition
+`ACDEFGHIKLMNPQRSTVWY`
 
-The most common species are compared between training and benchmarking as percentages within each split. The remaining species are grouped as `Other species`. The similarity of the bars across the two splits provides a visual check that the benchmark set retains a taxonomic composition comparable to the training set.
+The ambiguous residue `X` represents an unspecified amino acid and can affect sequence-based biological analyses.
 
-![Species composition](visualization/updated_species.png)
+Non-standard residues were investigated before deciding whether a protein should be excluded.
 
-### 6. Cleavage-site sequence logos
+### 2.2 Investigation of P02809
 
-Sequence logos were generated separately for SP-positive proteins in the training and benchmarking datasets. For every positive sequence, a 15-residue window was extracted around the annotated cleavage boundary:
+**Accession:** `P02809`
 
-`-13 ... -3 -2 -1 | +1 +2`
+**Organism:** *Macaca fascicularis*
 
-The cleavage event occurs between positions **-1 and +1**, so there is no position 0. Letter height represents information content in bits: larger letters indicate stronger residue conservation at that position.
+**Original partition:** Positive training dataset
 
-#### Training set
+The sequence-quality investigation identified:
 
-The training logo contains 881 valid cleavage-site windows. One of the 882 training positives was excluded from the logo because its cleavage-site window contains an ambiguous amino acid (`X`). The protein itself remains in the master dataset and FASTA files.
+| Property | Value |
+|---|---:|
+| Full protein length | 61 amino acids |
+| Signal peptide length | 19 amino acids |
+| Ambiguous residues within the SP | 10 |
+| Fraction of ambiguous SP residues | Approximately 52.6% |
 
-![Training cleavage-site logo](visualization/logo_training.png)
+More than half of this protein's annotated signal peptide was represented by `X`.
 
-#### Benchmarking set
+This level of ambiguity substantially limits its usefulness for analyses involving amino acid frequencies, sequence conservation, and cleavage-site motifs.
 
-All 221 benchmarking positives produced valid cleavage-site windows and were included in the benchmarking logo.
+### 2.3 Investigation of the MMseqs2 Cluster
 
-![Benchmarking cleavage-site logo](visualization/logo_benchmarking.png)
+The original MMseqs2 clustering results were examined to identify related sequences.
 
-The two logos show similar positional patterns around the cleavage boundary, providing an additional visual check that the training and benchmarking positive sets preserve comparable cleavage-site characteristics.
+The cluster associated with `P02809` contained:
 
-## Current visualization outputs
+- `P02809`
+- `P02808`
 
-The main Stage 3 figures are saved in `visualization/`:
+Although `P02808` did not contain ambiguous residues, it was not used as a replacement because the required metadata and its eligibility for inclusion in the final dataset had not been established.
 
-- `updated_protein_lengths.png` — protein-length distributions for SP-positive and SP-negative proteins, shown separately for training and benchmarking.
-- `updated_SP_lengths.png` — signal-peptide length distributions for training and benchmarking positives.
-- `lecture_AA_composition.png` — training signal-peptide amino-acid composition compared with the Swiss-Prot background.
-- `updated_kingdom_all.png` — kingdom composition of training and benchmarking datasets.
-- `updated_species.png` — species composition of training and benchmarking datasets.
-- `logo_training.png` — training cleavage-site sequence logo.
-- `logo_benchmarking.png` — benchmarking cleavage-site sequence logo.
+Replacing a cluster representative without adequately validating the replacement could introduce inconsistencies between the sequence files, annotations, and dataset partitions.
 
-Additional CSV files produced by the notebook contain the numerical values underlying selected plots.
+**Final decision:** Exclude `P02809` without replacing it.
 
-## Cleavage-logo exclusion note
+The original MMseqs2 clustering outputs were preserved for provenance.
 
-Protein `P02809` (*Macaca fascicularis*) contains an ambiguous amino acid (`X`) within the cleavage-site window. Its cleavage window is therefore excluded from the training sequence logo, giving **881 valid windows from 882 training positives**. This sequence is **not removed** from the master dataset or the positive FASTA file. The benchmarking logo contains all **221** positive proteins.
+### 2.4 Investigation of Q27972
+
+The benchmarking protein `Q27972` was also found to contain an ambiguous residue within its annotated signal peptide.
+
+However, this protein contained only one such residue, located outside the cleavage-site window selected for sequence-logo analysis.
+
+Unlike `P02809`, its signal peptide was not extensively ambiguous.
+
+**Final decision:** Retain `Q27972` in the benchmarking dataset.
+
+For amino acid composition analysis, ambiguous residues were excluded from the frequency denominator.
+
+### 2.5 Quality-Control Correction
+
+The accession `P02809` was removed from the final master and training datasets.
+
+The correction produced the following files:
+
+| Output file | Description |
+|---|---|
+| `master_dataset_qc.tsv` | Corrected combined dataset |
+| `positive_train_qc.fasta` | Corrected positive training sequences |
+| `positive_train_qc.tsv` | Corrected positive training metadata |
+| `positive_train_extended_qc.tsv` | Corrected extended positive training metadata |
+| `training_qc.fasta` | Corrected combined training sequences |
+| `training_with_cv_folds_qc.tsv` | Corrected training metadata with existing CV assignments |
+
+The original Stage 2 files were not overwritten.
+
+No new clustering, dataset splitting, or cross-validation fold assignment was performed during Stage 3.
+
+### 2.6 Validation After Correction
+
+Accession-set consistency checks confirmed that:
+
+- Corrected positive training FASTA and extended TSV files contain identical accession sets.
+- Corrected combined training FASTA and cross-validation metadata contain identical accession sets.
+- Corrected combined training FASTA and the training partition of the master dataset contain identical accession sets.
+
+All three checks returned `True`.
+
+The corrected datasets are therefore consistent at the accession-set level.
+
+## 3. Statistical and Biological Analyses
+
+Five principal figures were generated.
+
+### Figure 1 — Protein Length Distribution
+
+**File:** `protein_length_distribution.png`
+
+Protein length distributions were compared between SP-positive and SP-negative proteins in the training and benchmarking datasets.
+
+Histograms were normalized within each class to allow meaningful comparison despite differences in class sizes.
+
+**Purpose:** Evaluate protein-length characteristics and identify potential dataset biases that might influence machine-learning predictions.
+
+### Figure 2 — Signal Peptide Length Distribution
+
+**File:** `sp_length_distribution_final.png`
+
+The distributions of signal peptide lengths were compared between training and benchmarking positives.
+
+Descriptive statistics included means, medians, standard deviations, and ranges.
+
+| Statistic | Training SPs | Benchmarking SPs |
+|---|---:|---:|
+| Number of proteins | 882 | 221 |
+| Mean length | 22.97 aa | 22.95 aa |
+| Median length | 22 aa | 22 aa |
+| Standard deviation | 6.09 aa | 5.64 aa |
+| Minimum length | 14 aa | 14 aa |
+| Maximum length | 83 aa | 64 aa |
+
+**Observation:** The two partitions have very similar mean and median signal peptide lengths, suggesting broadly comparable signal peptide length distributions.
+
+### Figure 3 — Amino Acid Composition
+
+**File:** `aa_composition_grouped.png`
+
+The frequencies of the 20 standard amino acids were calculated across annotated signal peptide sequences from both partitions.
+
+These distributions were compared with a SwissProt amino acid frequency reference.
+
+Amino acids were grouped into:
+
+- Apolar
+- Aromatic
+- Polar
+- Charged
+
+**Purpose:** Examine biochemical properties of signal peptides, particularly the enrichment of hydrophobic amino acids associated with their membrane-targeting function.
+
+Ambiguous amino acids were excluded from the frequency denominator.
+
+The numerical SwissProt reference frequencies are recorded in the Stage 3 notebook; their original reference source should be documented alongside the analysis.
+
+### Figure 4 — Taxonomic Distribution
+
+**File:** `taxonomic_classification.png`
+
+The taxonomic composition of the training and benchmarking datasets was examined using kingdom and organism annotations.
+
+The figure includes:
+
+- Kingdom distributions in training and benchmarking datasets.
+- Comparison of the ten most frequent species, selected according to the training dataset.
+
+**Purpose:** Identify taxonomic representation and possible sampling biases.
+
+The figure summarizes positive and negative proteins together and does not independently establish kingdom-specific differences in signal peptide biology.
+
+### Figure 5 — Cleavage-Site Sequence Logos
+
+**Files:**
+- `cleavage_site_sequence_logos_qc.png`
+- `cleavage_site_sequence_logos_qc.svg`
+
+Sequence logos were generated using the annotated cleavage positions of SP-positive proteins.
+
+Each full-length protein was matched with its annotated signal peptide, and a 15-residue window was extracted around the cleavage site.
+
+The window contains:
+
+- 13 residues before the cleavage boundary: positions −13 to −1.
+- 2 residues after the cleavage boundary: positions +1 and +2.
+
+The analysis used:
+
+| Dataset | Cleavage-site windows |
+|---|---:|
+| Training | 882 |
+| Benchmarking | 221 |
+
+Positional amino acid frequencies were calculated and transformed into information-content matrices using `logomaker`.
+
+**Biological interpretation:**
+
+The sequence logos reveal characteristic amino acid preferences around signal peptide cleavage sites.
+
+Small residues, particularly alanine, are strongly represented at position −1, while positions −3 and −1 show patterns consistent with the known signal peptidase cleavage-site preferences.
+
+Upstream positions also exhibit enrichment of hydrophobic residues.
+
+The training and benchmarking logos display broadly similar sequence characteristics.
+
+## 4. Additional Exploration of Extended Metadata
+
+After completing the five principal figures, the extended positive and negative TSV datasets were inspected.
+
+### Extended Positive Metadata
+
+The positive datasets include:
+
+`accession`, `organism`, `kingdom`, `protein_length`, `cleavage_pos`, `sp_length`, `sp_sequence`, `taxon_id`, `lineage`
+
+These annotations support the signal peptide length, sequence composition, cleavage-site, and taxonomic analyses.
+
+### Extended Negative Metadata
+
+The negative datasets include:
+
+`accession`, `organism`, `kingdom`, `protein_length`, `n_terminal_tm`, `tm_start_pos`, `tm_end_pos`, `tm_length`, `tm_sequence`, `taxon_id`, `lineage`
+
+The transmembrane-related columns provide useful information for investigating potentially difficult SP-negative examples.
+
+### N-Terminal Transmembrane Annotations
+
+| Dataset | With annotated N-terminal TM | Without annotated N-terminal TM |
+|---|---:|---:|
+| Negative training | 757 (10.4%) | 6,508 (89.6%) |
+| Negative benchmarking | 180 (9.9%) | 1,637 (90.1%) |
+
+The annotated transmembrane sequences were checked for:
+
+- Missing location, length, and sequence information.
+- Agreement between sequence lengths and annotated TM lengths.
+- Agreement between coordinate-derived lengths and annotated lengths.
+
+The performed checks passed.
+
+### TM Length Investigation
+
+The median annotated TM segment length was 21 amino acids in both partitions.
+
+A particularly large fraction of annotated TM segments had exactly this length:
+
+- Training: 509 of 757 (67.2%)
+- Benchmarking: 124 of 180 (68.9%)
+
+The Stage 1 extraction function selected exact UniProt transmembrane feature coordinates where the start position was within residues 1–90. It did not impose a fixed length of 21 amino acids.
+
+Nevertheless, annotation or prediction conventions underlying the UniProt features may influence the observed length distribution.
+
+For this reason, TM length distributions were not interpreted as purely biological evidence of a fixed transmembrane-helix length.
+
+### Decision on Additional Figures
+
+No additional figure was generated from the extended metadata.
+
+The most relevant unanswered question is whether SP-negative proteins with annotated N-terminal transmembrane regions are more likely to be misclassified as signal-peptide-positive.
+
+This question is better addressed through model error analysis in Stage 4.
+
+## 5. Relevance to Stage 4 — Machine Learning
+
+Stage 3 prepares the corrected data for signal peptide classification.
+
+Important considerations for Stage 4 include:
+
+**Class imbalance:** Positive sequences make up a relatively small proportion of the dataset.
+
+**Independent benchmarking:** Benchmark data should remain separate from model selection and hyperparameter tuning.
+
+**Cross-validation:** Existing training fold assignments should be preserved.
+
+**Sequence quality:** The excluded sequence `P02809` should not reappear in training inputs or derived feature matrices.
+
+**False-positive analysis:** Investigate whether negatives with N-terminal TM regions have elevated false-positive rates.
+
+**False-negative analysis:** Examine which genuine signal peptides are missed by the classifier and whether they have unusual sequence properties.
+
+These analyses can help connect predictive performance with biological sequence characteristics.
+
+## 6. Tools and Libraries
+
+The analyses were developed in Google Colab with Python.
+
+Principal libraries:
+
+- `pandas` — DataFrames, data inspection, and metadata analysis.
+- `NumPy` — Numerical operations.
+- `Matplotlib` — Figure generation.
+- `Seaborn` — Statistical visualization.
+- `Biopython` — FASTA parsing and sequence handling.
+- `Logomaker` — Sequence-logo generation.
+
+Earlier dataset preparation used UniProt protein annotations and MMseqs2 sequence clustering.
+
+## 7. Repository Outputs
+
+Suggested GitHub structure:
+
+```text
+Stage_3/
+├── README.md
+├── Stage_3.ipynb
+├── data/
+│   ├── master_dataset_qc.tsv
+│   ├── positive_train_qc.fasta
+│   ├── positive_train_qc.tsv
+│   ├── positive_train_extended_qc.tsv
+│   ├── training_qc.fasta
+│   └── training_with_cv_folds_qc.tsv
+└── figures/
+    ├── protein_length_distribution.png
+    ├── sp_length_distribution_final.png
+    ├── aa_composition_grouped.png
+    ├── taxonomic_classification.png
+    ├── cleavage_site_sequence_logos_qc.png
+    └── cleavage_site_sequence_logos_qc.svg
+```
+
+The original input files remain part of the Stage 2 dataset provenance and are required to reproduce the QC-correction process from scratch.
+
+## 8. Reproducibility
+
+To reproduce the analyses:
+
+1. Open the Stage 3 notebook in Google Colab.
+2. Upload the required original Stage 2 TSV, FASTA, and clustering files to `/content`.
+3. Install the required libraries using the notebook setup cells.
+4. Execute the notebook in order, beginning with sequence quality control.
+5. Generate and validate the quality-controlled datasets.
+6. Reproduce the statistical analyses and figures.
+7. Export the final outputs.
+
+Google Colab's `/content` directory is temporary. Files must be restored after a runtime reset.
+
+Quality-control corrections are applied to copies of the original datasets rather than overwriting their source files.
+
+## 9. Conclusion
+
+Stage 3 established a quality-controlled, statistically characterized dataset for downstream signal peptide prediction.
+
+The principal achievements were:
+
+- Identification and investigation of ambiguous signal peptide residues.
+- Documented exclusion of the highly ambiguous protein `P02809`.
+- Preservation of the original dataset and clustering provenance.
+- Generation and validation of six corrected output files.
+- Characterization of protein lengths, signal peptide lengths, amino acid composition, and taxonomy.
+- Identification of conserved cleavage-site sequence patterns.
+- Exploration of annotated N-terminal transmembrane segments in negative proteins.
+- Identification of biologically motivated questions for Stage 4 model error analysis.
+
+**Final dataset:** 10,185 proteins, including 8,147 training proteins and 2,038 independent benchmarking proteins.
+
+The corrected dataset is ready for subsequent machine-learning experiments, subject to appropriate model-level validation and leakage checks in Stage 4.
