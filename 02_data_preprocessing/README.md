@@ -1,4 +1,4 @@
-# Stage 2: Data Preparation — Comprehensive Technical Report
+# Stage 2: Data Preparation
 **Group 13**
 
 ---
