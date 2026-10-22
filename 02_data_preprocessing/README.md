@@ -1,65 +1,110 @@
-# Stage 2 — Data preparation
+# Stage 2: Data Preparation
+**Group 13**
 
-## Objective 
-Reduce redundancy in the datasets, generate training and benchmarking sets, and create 5-fold cross-validation subsets for robust model evaluation
+---
 
+## 1. Environment Setup & Tool Pipeline Configuration
 
+To execute sequence clustering, data manipulation, and split partitioning, the working environment was configured with specialized computational biology and data science tools:
+- **Sequence Clustering Tooling**: Installed **MMseqs2** (*Many-against-Many sequence searching*) via `apt-get` to handle fast, memory-efficient clustering across large sequence sets.
+- **Biopython Environment**: Installed `biopython` via `pip` to facilitate parsing, filtering, and writing FASTA formats via `Bio.SeqIO`.
+- **Core Python Libraries**: Leveraged `pandas` for tabular metadata handling, and `scikit-learn` (`train_test_split`, `StratifiedKFold`) for balanced, non-overlapping dataset partitioning.
 
-## Preprocessing and split
+---
 
- **a) clustering**
- 
- Positive and negative sequences were clustered separately to avoid redundancy, which could bias the classification methods, with MMseqs2; Downstream dataset files were filtered using `Biopython` and `pandas` to retain only these non-redundant representative accessions (one representative from each cluster).
+## 2. Sequence Redundancy Reduction (MMseqs2 Easy-Cluster)
 
+To eliminate sequence redundancy and prevent evaluation bias caused by near-identical protein sequences across splits, **MMseqs2 (`easy-cluster`)** was applied independently to both positive and negative datasets.
 
-Parameters:
+### Clustering Parameters
+- `--min-seq-id 0.3`: Sequence identity threshold set to **30%**, ensuring that sequences sharing $\ge 30\%$ identity belong to the same cluster.
+- `-c 0.4`: Minimum alignment coverage threshold set to **40%**.
+- `--cov-mode 0`: Bidirectional coverage requirement (evaluates coverage against both target and query lengths).
+- `--cluster-mode 1`: Connected component clustering algorithm.
 
--`Minimum sequence identity: 30% (--min-seq-id 0.3)`
+### Clustering Yields
+- **Positive Set (Label 1)**:
+  - **Raw Input**: 2,957 protein sequences.
+  - **Clustered Representatives**: 1,104 non-redundant sequences retained.
+  - **Redundancy Reduction Ratio**: **~62.7%** of original sequences removed.
+- **Negative Set (Label 0)**:
+  - **Raw Input**: 20,974 protein sequences.
+  - **Clustered Representatives**: 9,082 non-redundant sequences retained.
+  - **Redundancy Reduction Ratio**: **~56.7%** of original sequences removed.
 
--`Coverage: 40% (-c 0.4)`
+---
 
--`Coverage mode: 0 (--cov-mode 0)`
+## 3. Metadata Filtering & Accession Mapping
 
--`Cluster mode: 1 (--cluster-mode 1)`
+Following redundancy reduction, metadata files were synchronized with the retained sequence representatives:
+- Unique protein accession IDs were parsed directly from the headers of MMseqs2 representative output files (`*_rep_seq.fasta`).
+- Standard (`positive_proteins.tsv`, `negative_proteins.tsv`) and extended metadata tables were filtered by joining/matching accession IDs against the representative sequence list.
+- **Output**: Exactly **1,104 positive** and **9,082 negative** clean, non-duplicate metadata rows were generated and verified.
 
+---
 
+## 4. Train / Benchmark Split (80/20 Partitioning)
 
+To establish an independent benchmark dataset for final model evaluation, an **80/20 train/test split** was performed separately for positive and negative subsets using `train_test_split` with `random_state=42`.
 
-**b) Data Splitting and Cross-Validation**
+### Partitioning Results
+- **Positive Set (1,104 total)**:
+  - **Training Split (80%)**: 883 sequences
+  - **Benchmark Split (20%)**: 221 sequences
+- **Negative Set (9,082 total)**:
+  - **Training Split (80%)**: 7,265 sequences
+  - **Benchmark Split (20%)**: 1,817 sequences
+- **Data Leakage Verification**: Set intersection between training IDs and benchmark IDs returned `set()`, confirming **0% sequence overlap** between training and evaluation splits.
 
-We used an 80/20 stratified training/benchmarking split and assigned five stratified CV folds to the training data,
+---
 
-- **Training set (80% — 8,158 entries):** Reserved for model training, feature extraction, and hyperparameter optimization.
-- **Benchmarking / Holdout set (20% — 2,040 entries):** A strictly held-out "never-seen-before" evaluation set reserved solely to assess real-world generalization performance.
-- **Stratification:** Maintained identical positive-to-negative class proportions across both training and benchmarking sets (`stratify=label`, `random_state=42`).
+## 5. 5-Fold Stratified Cross-Validation Setup
 
-  To optimize models and validate performance without touching the holdout benchmarking set, the 80% training set was partitioned into 5 balanced folds:
+To support robust internal model validation, the training dataset (**8,148** sequences total: 883 positive, 7,265 negative) was partitioned into **5 stratified folds** using `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`.
 
-- **Algorithm:** `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` via `scikit-learn`.
-- **Fold recording:** Each training entry was assigned an explicit fold index recorded in a new `cv_fold` column with values `1` through `5` (`cv_fold = -1` for holdout benchmarking entries).
-- **Class balance:** Class proportions ($SP^+$ vs. $SP^-$) are strictly preserved across each cross-validation fold.
+### Fold Distribution
+- **Class Balance per Fold**:
+  - **Positive Instances**: ~176–177 per fold (~10.8% of each fold).
+  - **Negative Instances**: ~1,453 per fold (~89.2% of each fold).
+  - **Total Sequences per Fold**: ~1,629–1,630 sequences.
+- Fold assignments (`1` to `5`) were explicitly annotated in the master dataframe, while benchmark sequences were assigned a fold ID of `-1`.
 
+---
 
-The generated files are under `outputs/`, including cluster mappings, representative FASTAs, `master_dataset.tsv`, and the training and benchmarking FASTAs. 
+## 6. Master Dataset Consolidation
 
+All filtered sequences, standard metadata fields, extended metadata attributes, dataset designations (`train` vs. `benchmark`), and cross-validation fold IDs were merged into a single comprehensive table: `master_dataset.tsv`.
 
-**final summery and output**
+- **Total Row Count**: **10,186** rows
+- **Columns Included**: Accession ID, Sequence, Length, Organism/Taxonomy, Primary Label, Dataset Designation, Fold Assignment, and Extended Features.
 
-| Set | SP-positive | SP-negative | Total |
-|---|---:|---:|---:|
-| Training set entries (80%)| 882 | 7,266 | 8,148 |
-| Benchmarking set entries (20%)| 221 | 1,816 | 2,037 |
-| **Total non-redundant entries** | **1,103** | **9,082** | **10,185** |
+---
 
-## Input and code
+## 7. FASTA Export & Final Packaging
 
-The four input files are in `inputs/`: positive and negative TSVs, each with its matching FASTA. The TSVs have **no header row**. The scripts read them using these column names:
+1. **FASTA File Generation**:
+   - `training.fasta`: Contains **8,148** sequence records corresponding to training fold assignments (`fold_id >= 1`).
+   - `benchmark.fasta`: Contains **2,038** sequence records corresponding to benchmark fold assignments (`fold_id == -1`).
+2. **Integrity Validation**:
+   - Header accessions in both FASTA files were programmatically verified against `master_dataset.tsv` to ensure 100% ID matching and zero missing records.
+3. **Archive Packaging**:
+   - All generated datasets (`master_dataset.tsv`, `training.fasta`, `benchmark.fasta`, and intermediate filtered TSVs) were compressed into `KIANA_LAB_Stage2.zip` and downloaded automatically.
 
-- Positive: `accession`, `species`, `kingdom`, `length`, `cleavage_site`
-- Negative: `accession`, `species`, `kingdom`, `length`, `tm_first_90`
+---
 
-You can run `scripts/Data_preparation_UPDATED.ipynb` in Colab or use `scripts/stage2_updated.py` from the command line. The Python script needs MMseqs2, pandas, Biopython, and scikit-learn. Example:
+## 8. Summary Statistics Matrix
 
-```bash
-python scripts/stage2_updated.py --project-root <repo-root>
-```
+| Dataset Partition | Total Raw Input | Representative (MMseqs2 30%) | Training Set (80%) | Benchmark Set (20%) | Cross-Val Fold Size (Avg) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Positive Set (Label 1)** | 2,957 | 1,104 | 883 | 221 | ~176.6 / fold |
+| **Negative Set (Label 0)** | 20,974 | 9,082 | 7,265 | 1,817 | ~1,453.0 / fold |
+| **Total Combined** | **23,931** | **10,186** | **8,148** | **2,038** | **~1,629.6 / fold** |
+
+---
+
+## 9. Key Quality Assurance Checks
+
+- **Redundancy Reduction**: ~57%–63% sequence reduction ensures model training is not biased towards over-represented protein families.
+- **Zero Homology/Split Leakage**: Benchmarking set is strictly isolated from training folds (`train_ids ∩ benchmark_ids = ∅`).
+- **Class Balance Preservation**: Both dataset splits and cross-validation folds strictly maintain the original 1:8.2 positive-to-negative class ratio.
+- **Pipeline Reproducibility**: Fixed random seed (`random_state=42`) across all sampling operations guarantees exact execution reproducibility.
