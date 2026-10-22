@@ -1,7 +1,6 @@
 # Stage 2: Data Preparation
-**Group 13**
 
----
+
 
 ## 1. Environment Setup & Tool Pipeline Configuration
 
