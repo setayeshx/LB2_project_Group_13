@@ -1,9 +1,0 @@
-Threshold: 9.295
-Confusion matrix:
-[[1748   68]
- [  62  159]]
-Accuracy: 0.936
-Sensitivity: 0.719
-PPV: 0.700
-F1: 0.710
-MCC: 0.674
