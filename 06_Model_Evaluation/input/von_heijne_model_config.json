@@ -1,0 +1,31 @@
+{
+    "model_name": "von_Heijne_PSWM",
+    "amino_acids": "ACDEFGHIKLMNPQRSTVWY",
+    "window_size": 15,
+    "window_positions": [
+        "-13",
+        "-12",
+        "-11",
+        "-10",
+        "-9",
+        "-8",
+        "-7",
+        "-6",
+        "-5",
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "+1",
+        "+2"
+    ],
+    "scan_length": 90,
+    "pseudocount": 1,
+    "log_base": "natural",
+    "background": "SwissProt_amino_acid_frequencies",
+    "threshold": 6.293626784098702,
+    "threshold_selection": "median_of_5_cv_validation_thresholds",
+    "training_proteins": 8147,
+    "positive_training_proteins": 882,
+    "non_standard_aa_handling": "skip_invalid_scoring_windows"
+}
