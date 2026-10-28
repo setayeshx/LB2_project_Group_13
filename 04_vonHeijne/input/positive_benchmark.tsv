@@ -1,0 +1,222 @@
+accession	organism	kingdom	protein_length	cleavage_pos
+O94985	Homo sapiens	Metazoa	981	28
+P04844	Homo sapiens	Metazoa	631	22
+P06865	Homo sapiens	Metazoa	529	22
+P36897	Homo sapiens	Metazoa	503	33
+P80188	Homo sapiens	Metazoa	198	20
+P98066	Homo sapiens	Metazoa	277	17
+Q16568	Homo sapiens	Metazoa	116	27
+Q6UXD5	Homo sapiens	Metazoa	910	27
+Q8N126	Homo sapiens	Metazoa	398	24
+Q969N2	Homo sapiens	Metazoa	578	21
+Q9GZX6	Homo sapiens	Metazoa	179	33
+Q9UBP4	Homo sapiens	Metazoa	350	21
+Q9Y2I2	Homo sapiens	Metazoa	539	28
+Q9Y5Q6	Homo sapiens	Metazoa	135	22
+O15455	Homo sapiens	Metazoa	904	23
+P01903	Homo sapiens	Metazoa	254	25
+P02462	Homo sapiens	Metazoa	1669	27
+P05164	Homo sapiens	Metazoa	745	48
+P14770	Homo sapiens	Metazoa	177	16
+P15309	Homo sapiens	Metazoa	386	32
+P36980	Homo sapiens	Metazoa	270	18
+P51654	Homo sapiens	Metazoa	580	24
+P59665	Homo sapiens	Metazoa	94	19
+Q6UWN5	Homo sapiens	Metazoa	251	25
+Q8NAC3	Homo sapiens	Metazoa	791	20
+Q8NBK3	Homo sapiens	Metazoa	374	33
+Q99944	Homo sapiens	Metazoa	293	25
+Q9GZZ8	Homo sapiens	Metazoa	138	19
+Q9NZV1	Homo sapiens	Metazoa	1036	34
+P06727	Homo sapiens	Metazoa	396	20
+P13727	Homo sapiens	Metazoa	222	16
+P17948	Homo sapiens	Metazoa	1338	26
+P22301	Homo sapiens	Metazoa	178	18
+P23142	Homo sapiens	Metazoa	703	29
+Q86T13	Homo sapiens	Metazoa	490	21
+Q86YT9	Homo sapiens	Metazoa	394	19
+Q9H9K5	Homo sapiens	Metazoa	563	26
+Q9Y240	Homo sapiens	Metazoa	323	21
+O95633	Homo sapiens	Metazoa	263	26
+P04196	Homo sapiens	Metazoa	525	18
+P14209	Homo sapiens	Metazoa	185	22
+P28906	Homo sapiens	Metazoa	385	31
+P29320	Homo sapiens	Metazoa	983	20
+Q01638	Homo sapiens	Metazoa	556	18
+Q07092	Homo sapiens	Metazoa	1604	21
+Q07654	Homo sapiens	Metazoa	80	21
+Q8WUJ3	Homo sapiens	Metazoa	1361	30
+Q969P0	Homo sapiens	Metazoa	613	27
+Q9H5V8	Homo sapiens	Metazoa	836	29
+Q9NZ53	Homo sapiens	Metazoa	605	32
+O00206	Homo sapiens	Metazoa	839	23
+O14786	Homo sapiens	Metazoa	923	21
+O60609	Homo sapiens	Metazoa	400	31
+P10124	Homo sapiens	Metazoa	158	27
+P20333	Homo sapiens	Metazoa	461	22
+P25311	Homo sapiens	Metazoa	298	20
+P34998	Homo sapiens	Metazoa	415	23
+P51688	Homo sapiens	Metazoa	502	20
+Q13651	Homo sapiens	Metazoa	578	21
+Q16552	Homo sapiens	Metazoa	155	23
+Q8TC27	Homo sapiens	Metazoa	787	16
+Q92643	Homo sapiens	Metazoa	395	27
+Q96BY9	Homo sapiens	Metazoa	339	30
+Q9UHF4	Homo sapiens	Metazoa	553	29
+P0CX77	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	362	25
+P10820	Mus musculus	Metazoa	554	20
+P14630	Rattus norvegicus	Metazoa	190	17
+P31096	Bos taurus	Metazoa	278	16
+P32478	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	413	18
+P43497	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	92	20
+P48439	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	350	22
+P53616	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	420	24
+Q00954	Rattus norvegicus	Metazoa	218	18
+Q7TQN3	Mus musculus	Metazoa	571	29
+Q9ES58	Rattus norvegicus	Metazoa	327	23
+Q9GL30	Bos taurus	Metazoa	545	35
+P04925	Mus musculus	Metazoa	254	22
+P07994	Bos taurus	Metazoa	360	17
+P16882	Mus musculus	Metazoa	650	24
+P45478	Bos taurus	Metazoa	306	27
+Q28143	Bos taurus	Metazoa	456	35
+Q8C1Q4	Mus musculus	Metazoa	291	21
+P00724	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	532	19
+P25236	Rattus norvegicus	Metazoa	385	19
+P51868	Rattus norvegicus	Metazoa	413	19
+Q556R7	Dictyostelium discoideum	Other	303	24
+Q9NAX4	Dictyostelium discoideum	Other	464	17
+O13547	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	238	22
+P07141	Mus musculus	Metazoa	552	32
+P09470	Mus musculus	Metazoa	1312	34
+P21570	Mus musculus	Metazoa	145	24
+Q02596	Mus musculus	Metazoa	151	19
+Q05895	Mus musculus	Metazoa	956	21
+Q8WMP9	Bos taurus	Metazoa	407	29
+A5HAK0	Danio rerio	Metazoa	149	22
+P04639	Rattus norvegicus	Metazoa	259	18
+P11654	Rattus norvegicus	Metazoa	1886	25
+P11911	Mus musculus	Metazoa	220	28
+P15261	Mus musculus	Metazoa	477	25
+P97710	Rattus norvegicus	Metazoa	509	31
+Q02795	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	Fungi	286	19
+Q09098	Mus musculus	Metazoa	99	23
+Q9R100	Mus musculus	Metazoa	827	25
+Q9VG55	Drosophila melanogaster	Metazoa	191	24
+A0A7J6K7I9	Toxoplasma gondii	Other	553	64
+O00092	Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293)	Fungi	465	26
+O64411	Zea mays	Plants	500	28
+Q09140	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	Fungi	1448	18
+Q86LE5	Rhipicephalus microplus	Metazoa	110	20
+Q9TVX3	Olivierus martensii	Metazoa	61	28
+A0A0D1DWQ2	Mycosarcoma maydis	Fungi	290	21
+C0H9B6	Salmo salar	Metazoa	413	19
+F1NSM7	Gallus gallus	Metazoa	743	18
+M1MR49	Rhipicephalus appendiculatus	Metazoa	176	24
+O42807	Aspergillus niger	Fungi	281	21
+P0C8E7	Rhipicephalus sanguineus	Metazoa	114	20
+Q00193	Oryctolagus cuniculus	Metazoa	540	24
+P01165	Sus scrofa	Metazoa	207	22
+P01168	Sus scrofa	Metazoa	116	24
+P05117	Solanum lycopersicum	Plants	457	24
+P14448	Gallus gallus	Metazoa	741	18
+P52706	Prunus serotina	Plants	563	27
+Q27309	Bombyx mori	Metazoa	1782	15
+Q3L1D1	Agaricus bisporus	Fungi	594	25
+Q59XX2	Candida albicans (strain SC5314 / ATCC MYA-2876)	Fungi	378	32
+Q8ISL8	Apis mellifera	Metazoa	78	24
+O18330	Apis mellifera	Metazoa	432	19
+Q1XG90	Crassostrea virginica	Metazoa	135	18
+Q26994	Toxoplasma gondii	Other	179	17
+Q4W1I9	Zinnia elegans	Plants	321	30
+Q6DWK3	Colletotrichum lindemuthianum	Fungi	248	26
+Q9ZT64	Pinus contorta	Plants	513	23
+P08091	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	Fungi	453	18
+P0DKU2	Pandinus imperator	Metazoa	145	15
+P17715	Octodon degus	Metazoa	109	24
+P67861	Daboia russelii	Metazoa	144	24
+Q7SZI7	Xenopus laevis	Metazoa	1219	22
+Q9LJD9	Arabidopsis thaliana	Plants	60	27
+P81264	Bos taurus	Metazoa	98	22
+Q27972	Bos taurus	Metazoa	361	24
+Q9C9H5	Arabidopsis thaliana	Plants	484	21
+P09586	Mus musculus	Metazoa	222	31
+Q28862	Bos taurus	Metazoa	310	16
+Q60GF7	Rattus norvegicus	Metazoa	252	22
+B4FZ87	Zea mays	Plants	396	31
+C0HL38	Trichonephila clavata	Metazoa	60	19
+G1CWH6	Clitoria ternatea	Plants	122	25
+O42720	Ajellomyces capsulatus (strain G186AR / H82 / ATCC MYA-2454 / RMSCC 2432)	Fungi	110	32
+P01269	Sus scrofa	Metazoa	115	25
+P18657	Macaca fascicularis	Metazoa	83	26
+P80022	Solanum lycopersicum	Plants	230	25
+P86407	Mesobuthus eupeus	Metazoa	75	22
+Q12546	Aspergillus ficuum	Fungi	614	22
+P48747	Oryctolagus cuniculus	Metazoa	557	21
+P59938	Olivierus martensii	Metazoa	57	21
+P80060	Locusta migratoria	Metazoa	92	19
+Q39649	Cucurbita maxima	Plants	141	22
+Q875I9	Aspergillus fumigatus	Fungi	238	17
+F7J1C8	Flammulina velutipes	Fungi	249	21
+O02826	Sus scrofa	Metazoa	111	20
+P18709	Xenopus laevis	Metazoa	1807	15
+P19425	Aedes aegypti	Metazoa	97	19
+P80356	Avena sativa	Plants	220	19
+Q06K77	Phlebotomus duboscqi	Metazoa	336	21
+B1P0S1	Pseudopleuronectes americanus	Metazoa	218	23
+P00651	Aspergillus oryzae (strain ATCC 42149 / RIB 40)	Fungi	130	26
+P01221	Cyprinus carpio	Metazoa	118	23
+P04552	Haliotis rufescens	Metazoa	154	18
+P0DQP8	Cerrophidion godmani	Metazoa	166	19
+Q3C258	Actinia equina	Metazoa	70	20
+Q8I948	Acanthoscurria gomesiana	Metazoa	156	23
+Q90W22	Aquarana catesbeiana	Metazoa	114	24
+O46166	Eratigena agrestis	Metazoa	68	17
+Q05091	Pyrus communis	Plants	330	24
+Q5KQS1	Gloydius blomhoffii	Metazoa	324	19
+Q95NJ8	Olivierus martensii	Metazoa	55	23
+P01174	Rattus norvegicus	Metazoa	137	19
+Q653V7	Oryza sativa subsp. japonica	Plants	885	33
+A9UGV6	Oryza sativa subsp. japonica	Plants	61	26
+P24052	Gallus gallus	Metazoa	142	21
+P82143	Gloydius brevicaudus siniticus	Metazoa	200	19
+P86929	Metaphire guillelmi	Metazoa	73	14
+Q24824	Entamoeba histolytica (strain ATCC 30459 / HM-1:IMSS / ABRM)	Other	96	19
+Q92154	Coturnix japonica	Metazoa	620	17
+A1XCI9	Fusarium culmorum	Fungi	191	18
+P14214	Tachypleus tridentatus	Metazoa	77	23
+P14946	Lolium perenne	Plants	263	23
+P48816	Bombyx mori	Metazoa	137	18
+P49125	Latrodectus tredecimguttatus	Metazoa	88	18
+P80915	Macadamia integrifolia	Plants	102	26
+Q02942	Blaberus discoidalis	Metazoa	726	16
+Q7M4T0	Neurospora crassa (strain ATCC 24698 / 74-OR23-1A / CBS 708.71 / DSM 1257 / FGSC 987)	Fungi	480	17
+E0XKJ8	Tabanus yao	Metazoa	256	16
+P02896	Trypanosoma brucei brucei	Other	526	33
+P15570	Phytophthora cryptogea	Other	118	20
+P34951	Hordeum vulgare	Plants	143	24
+P35777	Solenopsis invicta	Metazoa	137	19
+P35785	Vespula pensylvanica	Metazoa	227	23
+P69770	Conus marmoreus	Metazoa	94	25
+Q03383	Bombyx mori	Metazoa	400	16
+Q39688	Daucus carota	Plants	389	24
+Q56S59	Nicotiana tabacum	Plants	150	23
+P07439	Megabalanus rosa	Metazoa	162	24
+P39037	Sus scrofa	Metazoa	232	15
+P42256	Aspergillus niger	Fungi	321	19
+P81492	Hirudinaria manillensis	Metazoa	84	20
+P82187	Equus caballus	Metazoa	185	20
+P82900	Triticum aestivum	Plants	96	29
+Q40975	Papaver rhoeas	Plants	139	19
+Q70SU7	Salvelinus alpinus	Metazoa	342	19
+Q95UE8	Lucilia cuprina	Metazoa	220	19
+A7VN15	Protobothrops flavoviridis	Metazoa	79	19
+P14217	Chlamydomonas reinhardtii	Plants	647	21
+P23044	Robillarda sp. (strain Y-20)	Fungi	385	17
+P31419	Manduca sexta	Metazoa	161	20
+Q06K61	Phlebotomus duboscqi	Metazoa	516	20
+W1I921	Achatina achatina	Metazoa	184	26
+P81827	Rattus norvegicus	Metazoa	101	21
+Q8T0W1	Pimpla hypochondriaca	Metazoa	115	22
+B3STN5	Nosema bombycis (strain CQ1 / CVCC 102059)	Fungi	278	19
+P42579	Lymnaea stagnalis	Metazoa	100	23
