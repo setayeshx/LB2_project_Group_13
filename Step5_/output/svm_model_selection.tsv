@@ -1,6 +1,0 @@
-round	best_feature_count	all_kernel	all_C	all_gamma	selected_kernel	selected_C	selected_gamma
-1	39	rbf	10	scale	rbf	10	scale
-2	39	rbf	10	0.01	rbf	10	0.01
-3	39	rbf	10	0.01	rbf	10	0.01
-4	39	rbf	10	scale	rbf	10	scale
-5	39	rbf	1	scale	rbf	1	scale
