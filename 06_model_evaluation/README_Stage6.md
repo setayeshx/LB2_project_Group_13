@@ -1,8 +1,8 @@
-# KIANA_LAB — Stage 6: Comparison of Signal Peptide Prediction Methods
+# Stage 6: Comparison of Signal Peptide Prediction Methods
 
 ## Overview
 
-Stage 6 compares two signal peptide (SP) prediction approaches developed in previous stages of KIANA_LAB:
+Stage 6 compares two signal peptide (SP) prediction approaches developed in previous stages:
 
 1. **von Heijne position-specific weight matrix (PSWM)** — a cleavage-site-oriented method that scores 15-residue candidate windows in the N-terminal region.
 2. **Random Forest feature ranking + radial-basis-function support vector machine (RBF-SVM)** — a protein-level binary classifier using 49 biologically motivated N-terminal features.
