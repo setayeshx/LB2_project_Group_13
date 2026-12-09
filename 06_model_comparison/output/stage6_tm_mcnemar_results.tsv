@@ -1,0 +1,2 @@
+subgroup	n_proteins	both_correct	only_vh_correct	only_svm_correct	both_wrong	vh_false_positive_rate	svm_false_positive_rate	mcnemar_statistic	p_value
+negative_proteins_with_n_terminal_tm	180	132	9	34	5	0.21666666666666667	0.07777777777777778	9.0	0.00017015517460094998

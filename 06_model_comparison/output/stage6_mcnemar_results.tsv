@@ -1,0 +1,2 @@
+test	statistic	p_value	discordant_pairs
+McNemar_exact	29.0	2.554536552562813e-13	144

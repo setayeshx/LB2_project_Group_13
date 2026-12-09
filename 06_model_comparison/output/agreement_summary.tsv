@@ -1,0 +1,5 @@
+category	count
+both_correct	1871
+both_wrong	23
+only_vh_correct	29
+only_svm_correct	115

@@ -1,0 +1,5 @@
+model	group	total_proteins	tm_count	tm_percentage
+vh	FP	80	39	48.75
+vh	TN	1737	141	8.117443868739207
+svm	FP	30	14	46.666666666666664
+svm	TN	1787	166	9.289311695579183
