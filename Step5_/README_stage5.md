@@ -1,9 +1,5 @@
 # Stage 5 — Random Forest Feature Selection and RBF-SVM Signal Peptide Prediction
 
-**Project:** KIANA_LAB  
-**Task:** Protein-level binary classification of secretory signal peptide (SP) presence  
-**Status:** Model development, evaluation, and output export completed
-
 ## Overview
 
 Stage 5 develops an RBF-kernel support vector machine (SVM) to distinguish proteins annotated with an N-terminal secretory signal peptide (`label = 1`) from proteins in the negative class (`label = 0`). It uses biologically motivated sequence descriptors, Random Forest (RF) feature ranking, standardized features, and nested cross-validation (CV). The final model is evaluated once on a held-out independent benchmark.
@@ -255,6 +251,3 @@ Install the Python packages used in the notebook as needed: `numpy`, `pandas`, `
 - Errors were grouped by predicted versus true labels, but a targeted annotation audit of their transmembrane regions has **not** been completed.
 - The model predicts **protein-level signal peptide presence**, not a cleavage-site position.
 
-## Next stage
-
-**Stage 6 — Paired comparison of von Heijne PSWM and RBF-SVM** on the same independent benchmark, with aligned accessions, classification metrics, agreement/disagreement analyses, and paired statistical assessments.
