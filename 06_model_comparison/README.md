@@ -1,4 +1,4 @@
-Stage 6 · Signal peptide model comparison
+# Stage 6 · Signal peptide model comparison
 
 Stage 6 compares the Stage 4 von Heijne position-specific weight matrix (PSWM) and the Stage 5 RBF-SVM on the same independent benchmark. The RBF-SVM correctly classified **1,986 of 2,038 proteins**, compared with **1,900** for the PSWM. Both precision and recall improved. Nine benchmark positives were detected exclusively by the PSWM.
 
